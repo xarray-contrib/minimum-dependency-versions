@@ -68,6 +68,7 @@ def test_policy_minimum_version(package_name, policy, today, expected):
             Release(Version("1.6.5"), 0, dt.datetime(2023, 10, 20)),
             Release(Version("1.7.0rc1"), 0, dt.datetime(2024, 5, 1)),
             Release(Version("1.7.1"), 0, dt.datetime(2024, 6, 18)),
+            Release(Version("1.7.1post0"), 0, dt.datetime(2024, 6, 18)),
             Release(Version("1.7.2"), 0, dt.datetime(2024, 10, 22)),
         ],
     }
