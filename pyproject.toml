@@ -6,7 +6,7 @@ authors = [
 readme = "README.md"
 license = "Apache-2.0"
 description = "Validate minimum dependency environments according to xarray's policy scheme"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
   "rich>=14.2.0",
   "rich-click>=1.9.0",
@@ -24,6 +24,16 @@ minimum-versions = "minimum_versions.main:main"
 [project.urls]
 Repository = "https://github.com/xarray-contrib/minimum-dependency-versions"
 
+[dependency-groups]
+dev = [
+  "pytest>=9.0.2",
+  "pytest-cov>=7.0.0",
+]
+release = [
+  "build>=1.6.1",
+  "twine>=7.0.0",
+]
+
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
@@ -40,7 +50,6 @@ only-include = ["minimum_versions"]
 only-include = ["minimum_versions"]
 
 [tool.ruff]
-target-version = "py311"
 builtins = ["ellipsis"]
 exclude = [
   ".git",
@@ -84,9 +93,3 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 exclude_lines = ["pragma: no cover", "if TYPE_CHECKING"]
-
-[dependency-groups]
-dev = [
-  "pytest>=9.0.2",
-  "pytest-cov>=7.0.0",
-]
