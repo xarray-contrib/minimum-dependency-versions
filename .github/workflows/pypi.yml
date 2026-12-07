@@ -3,6 +3,8 @@ name: Build and upload to PyPI
 on:
   release:
     types: [published]
+  pull_request:
+    branches: [main]
 
 permissions: {}
 
@@ -10,7 +12,17 @@ jobs:
   build:
     name: Build packages
     runs-on: ubuntu-latest
-    if: github.repository_owner == 'xarray-contrib'
+    if: |
+      (
+        github.repository_owner == 'xarray-contrib'
+        && (
+          github.event_name == 'release'
+          || (
+            github.event_name == 'pull_request'
+            && contains(github.event.pull_request.labels.*.name, 'release')
+          )
+        )
+      )
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
