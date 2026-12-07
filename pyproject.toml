@@ -40,7 +40,6 @@ only-include = ["minimum_versions"]
 only-include = ["minimum_versions"]
 
 [tool.ruff]
-target-version = "py311"
 builtins = ["ellipsis"]
 exclude = [
   ".git",
