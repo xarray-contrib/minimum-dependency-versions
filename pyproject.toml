@@ -24,6 +24,16 @@ minimum-versions = "minimum_versions.main:main"
 [project.urls]
 Repository = "https://github.com/xarray-contrib/minimum-dependency-versions"
 
+[dependency-groups]
+dev = [
+  "pytest>=9.0.2",
+  "pytest-cov>=7.0.0",
+]
+release = [
+  "build>=1.6.1",
+  "twine>=7.0.0",
+]
+
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
@@ -83,13 +93,3 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 exclude_lines = ["pragma: no cover", "if TYPE_CHECKING"]
-
-[dependency-groups]
-dev = [
-  "pytest>=9.0.2",
-  "pytest-cov>=7.0.0",
-]
-release = [
-  "build>=1.6.1",
-  "twine>=7.0.0",
-]
