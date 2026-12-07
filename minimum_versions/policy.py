@@ -62,7 +62,7 @@ def is_suitable_release(release):
     segments = release.version.segments()
 
     return all(
-        isinstance(part, int) or part.startswith("post")
+        isinstance(part, int) or part == "post"
         for segment in segments
         for part in segment
     )
