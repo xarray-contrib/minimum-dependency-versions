@@ -6,6 +6,7 @@ import yaml
 from dateutil.relativedelta import relativedelta
 from rattler import Version
 from tlz.dicttoolz import valmap
+from tlz.itertoolz import groupby
 
 schema = {
     "type": "object",
@@ -58,9 +59,27 @@ def is_suitable_release(release):
     if release.timestamp is None:
         return False
 
-    segments = release.version.extend_to_length(3).segments()
+    segments = release.version.segments()
 
-    return segments[2] == [0]
+    return all(
+        isinstance(part, int) or part == "post"
+        for segment in segments
+        for part in segment
+    )
+
+
+def first_release_of_each_minor(releases):
+    # not every minor version has a x.y.0 release (e.g. netcdf4 1.7 starts at
+    # 1.7.1), so use the first release of each minor version instead
+
+    def major_minor_from_release(release):
+        return release.version.extend_to_length(2).as_major_minor()
+
+    first_releases = {
+        name: min(group)
+        for name, group in groupby(major_minor_from_release, releases).items()
+    }
+    return sorted(first_releases.values(), key=lambda release: release.timestamp)
 
 
 @dataclass
@@ -80,9 +99,9 @@ class Policy:
         if (override := self.overrides.get(package_name)) is not None:
             return find_release(releases, version=override)
 
-        suitable_releases = [
+        suitable_releases = first_release_of_each_minor(
             release for release in releases if is_suitable_release(release)
-        ]
+        )
         if not suitable_releases:
             raise ValueError(f"Cannot find valid releases for {package_name}")
 
