@@ -61,7 +61,11 @@ def is_suitable_release(release):
 
     segments = release.version.segments()
 
-    return all(isinstance(part, int) for segment in segments for part in segment)
+    return all(
+        isinstance(part, int) or part.startswith("post")
+        for segment in segments
+        for part in segment
+    )
 
 
 def first_release_of_each_minor(releases):
