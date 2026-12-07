@@ -35,10 +35,10 @@ jobs:
 
       - name: Build
         run: |
-          uv run --group build python -m build --outdir dist/ .
+          uv run --group release python -m build --outdir dist/ .
       - name: Check the built archives
         run: |
-          uv run --group build twine check dist/*
+          uv run --group release twine check dist/*
           uv pip install dist/*.whl
           uv run minimum-versions --help
       - name: Upload build artifacts
